@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SYSTEM</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#060a18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SYSTEM">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#060a18;--panel:#0b1330;--ink:#dbe8ff;--mut:#7f94c2;--line:#26407f;--blue:#3da9ff;--vio:#8a5cff;--red:#ff4d6a;--gold:#ffc857;--grn:#46e0a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#16215a 0,var(--bg) 70%) fixed;color:var(--ink);font:500 17px/1.4 Rajdhani,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 14px 80px}
+h1,h2,.num{font-family:Orbitron,sans-serif;margin:0;letter-spacing:.04em}
+h1{font-size:30px;color:var(--blue);text-shadow:0 0 14px var(--blue)}
+h2{font-size:13px;color:var(--blue)}
+.win{background:var(--panel);border:1px solid var(--line);box-shadow:0 0 18px #1b3b9a33;padding:14px;margin-bottom:14px;position:relative}
+.win:before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:3px solid var(--blue);border-top:3px solid var(--blue)}
+.win:after{content:"";position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-right:3px solid var(--blue);border-bottom:3px solid var(--blue)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mut{color:var(--mut);font-size:15px}
+.num{font-size:30px;font-weight:800}
+.ttl{font-family:Orbitron;font-weight:800;font-size:18px;color:var(--gold);text-shadow:0 0 12px var(--gold)}
+.bar{height:12px;border:1px solid var(--line);background:#050a1f;margin:8px 0 4px}
+.fill{height:100%;background:linear-gradient(90deg,var(--vio),var(--blue));box-shadow:0 0 10px var(--blue);width:0;transition:width .4s}
+.wk .fill{background:linear-gradient(90deg,#ff4d6a,#ff9a5a);box-shadow:0 0 10px var(--red)}
+.grp{font-family:Orbitron;font-size:12px;color:var(--vio);margin:14px 0 2px}
+.task{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid #16275c;cursor:pointer;min-height:48px}
+.task input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.task .t{flex:1}
+.task .p{font-family:Orbitron;font-size:12px;color:var(--gold)}
+.task.done .t{color:var(--mut);text-decoration:line-through}
+.tt{display:grid;grid-template-columns:96px 1fr;gap:2px 10px;font-size:16px;margin-top:8px}
+.tt b{color:var(--gold);font-weight:600}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.d{border:1px solid var(--line);text-align:center;padding:5px 0;font-size:13px;color:var(--mut)}
+.d b{display:block;font-family:Orbitron;font-size:12px;color:var(--ink)}
+.d.now{border-color:var(--blue);box-shadow:0 0 8px var(--blue)}
+.d.ok b{color:var(--grn)}
+.d.bad b{color:var(--red)}
+.pen{border-color:var(--red);box-shadow:0 0 22px #ff4d6a55}
+.pen h2{color:var(--red)}
+.pen:before,.pen:after{border-color:var(--red)}
+.pen .rq{font-style:italic;color:#ffb3bf;border-left:3px solid var(--red);padding-left:10px;margin:10px 0}
+.rw{border-color:var(--gold)}
+.rw h2{color:var(--gold)}
+.rw.on{border-color:var(--grn);box-shadow:0 0 22px #46e0a055}
+.rw.on h2{color:var(--grn)}
+.quote{font-size:18px;border-left:3px solid var(--vio);padding-left:12px}
+.rm{display:grid;grid-template-columns:44px 1fr;gap:2px 8px;padding:7px 0;border-top:1px solid #16275c;font-size:15px}
+.rm.now{color:var(--gold)}
+.rm.ok{color:var(--grn)}
+summary{cursor:pointer;font-family:Orbitron;font-size:13px;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.hide{display:none}.tabs button{margin:0 6px 0 0;min-height:40px;padding:6px 12px}.tabs button.on{background:var(--blue);color:#06101f}.tw{display:inline-block;margin:3px 12px 3px 0;font-size:16px}.tw.now{color:var(--gold);font-weight:700}select,textarea,input[type=date]{background:#050a1f;border:1px solid var(--line);color:var(--ink);font:500 16px Rajdhani,sans-serif;padding:10px;min-height:44px;width:100%;margin:6px 0}textarea{min-height:90px}.chip{display:inline-block;border:1px solid var(--line);padding:4px 10px;margin:4px 6px 0 0;font-size:15px;color:var(--mut)}.chip.on{border-color:var(--gold);color:var(--gold)}.li{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #16275c;padding:8px 0}.li button{min-height:36px;padding:2px 10px;margin:0}details>div,details>p{margin-top:8px}svg{display:block;margin-top:8px}
+button{font:700 15px Rajdhani,sans-serif;background:transparent;border:1px solid var(--blue);color:var(--blue);padding:10px 14px;min-height:44px;margin:4px 6px 0 0}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#sys{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;background:var(--panel);border:1px solid var(--gold);color:var(--gold);padding:12px 14px;font-family:Orbitron;font-size:12px;box-shadow:0 0 20px #ffc85755;opacity:0;pointer-events:none;transition:opacity .3s}
+#sys.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+<div class="win">
+  <h1>SYSTEM</h1>
+  <div class="mut">Rise. Relentless. Unbroken.</div><div class="mut" id="exb" style="color:var(--gold);margin-top:6px"></div><div class="mut" id="stk"></div>
+  <div class="row" style="margin-top:12px">
+    <div><div class="mut">Level</div><div class="num" id="lvl">1</div></div>
+    <div style="text-align:center"><div class="mut">Plan</div><div class="num" id="dayn">1/15</div></div>
+    <div style="text-align:right"><div class="mut">Title</div><div class="ttl" id="ttl">ROOKIE</div></div>
+  </div>
+  <div class="bar"><div class="fill" id="xpfill"></div></div>
+  <div class="mut" id="xptxt"></div>
+</div>
+
+<div class="win quote" id="quote"></div>
+
+<div class="win pen hide" id="pen">
+  <h2>PAY THE PRICE</h2>
+  <p style="margin:8px 0 0" id="pen-txt"></p>
+  <p class="rq" id="pen-q"></p>
+  <label class="task" style="border:0;padding:0"><input type="checkbox" id="pen-chk"><span class="t">Price paid in full</span></label>
+</div>
+
+<div class="win">
+  <div class="row"><h2>TODAY’S PLAN</h2><span class="mut" id="date"></span></div>
+  <div style="margin-top:6px;font-size:19px;font-weight:700" id="focus"></div>
+  <div class="tt" id="tt"></div><div id="wkw" style="margin-top:12px"></div>
+</div>
+
+<div class="win rw" id="rw">
+  <h2 id="rw-h">TODAY’S REWARD (LOCKED)</h2>
+  <p style="margin:6px 0 0;font-size:18px" id="rw-t"></p>
+  <p class="mut" style="margin:4px 0 0" id="rw-s"></p></div><div class="win"><div class="row"><h2>FOCUS TIMER</h2><span class="mut" id="tmode">FOCUS</span></div><div class="num" id="tm" style="text-align:center;font-size:54px;margin:8px 0">25:00</div><div style="text-align:center"><button id="tgo">Start</button><button id="treset">Reset</button></div><p class="mut" style="margin:8px 0 0" id="fmin"></p><p class="mut" style="margin:4px 0 0">25 minutes focus, then 5 minutes break. Your study missions tick automatically at 180, 330 and 450 focused minutes, and the bonus block at 600.</p></div><div class="win pen"><div class="row"><h2>CRAVING SOS</h2><span class="mut" id="sfd"></span></div><div style="text-align:center"><div class="num" id="crt" style="font-size:44px;margin:6px 0">10:00</div><div id="crb" style="min-height:26px;font-size:19px">Tap the button the moment the urge hits.</div><button id="crgo">I want to smoke</button><button id="smk">I smoked</button></div><div id="crtips" class="hide mut" style="margin-top:8px">Do one of these now: chew gum or saunf, drink cold water, do 20 pushups, walk somewhere without cigarettes, or start a 25-minute focus block. The urge peaks and fades in about 10 minutes.</div><p class="mut" style="margin:8px 0 0" id="crs"></p><p class="mut" style="margin:6px 0 0">Your usual daily spend on cigarettes (₹): <input type="number" id="smp" min="0" inputmode="numeric" style="width:90px;background:#050a1f;border:1px solid var(--line);color:var(--ink);font:500 16px Rajdhani,sans-serif;padding:8px;min-height:44px"></p>
+</div>
+
+<div class="win">
+  <div class="row"><h2>TODAY’S MISSIONS</h2><span class="mut">Minimum: 130 XP</span></div>
+  <div class="row"><span class="num" id="dp">0 XP</span><span class="mut" id="dm"></span></div>
+  <div class="mut" id="verdict"></div>
+  <div id="tasks"></div>
+</div>
+
+<div class="win wk">
+  <div class="row"><h2>WEEKLY MISSION</h2><span class="mut" id="wl"></span></div>
+  <div class="row" style="margin-top:6px"><span class="mut">XP remaining</span><span class="num" style="font-size:22px" id="hp"></span></div>
+  <div class="bar"><div class="fill" id="wf" style="width:100%"></div></div>
+  <div class="mut" id="wm"></div>
+  <div class="days" id="days"></div>
+  <p class="mut" style="margin:10px 0 0" id="wr"></p></div><div class="win"><h2>PROGRESS GRAPH</h2><div class="tabs" style="margin-top:8px"><button id="gday" class="on">Daily (this week)</button><button id="gweek">Weekly totals</button></div><div id="chart"></div><p class="mut" id="gm" style="margin:8px 0 0"></p>
+</div>
+
+<div class="win">
+  <h2>SYLLABUS: CONQUER IT</h2>
+  <p class="mut" style="margin:6px 0 0">25 units, each worth 20% of its paper. Tick a unit only after you can solve or explain it without notes. +10 XP each (max 30 XP a day).</p>
+  <div id="units"></div>
+</div>
+
+<div class="win">
+  <details><summary>15-DAY ROADMAP</summary><div id="rm"></div></details></div><div class="win"><details><summary>EXAM COUNTDOWN</summary><div><select id="exs"><option>Maths</option><option>Electronics</option><option>Programming</option><option>Mechanical</option><option>Metal Protection</option></select><input type="date" id="exd"><button id="exa">Add exam</button></div><div id="exl"></div></details></div><div class="win"><details><summary>MISTAKE BOOK</summary><p class="mut" id="mbn">Log a mistake right after each block. On revision days, fix these first.</p><div><select id="mbs"><option>Maths</option><option>Electronics</option><option>Programming</option><option>Mechanical</option><option>Metal Protection</option></select><input type="text" id="mbt" placeholder="What went wrong? e.g. forgot to normalize the eigenvector" maxlength="140"><button id="mba">Add mistake</button></div><div id="mbl"></div></details></div><div class="win"><details><summary>STREAKS AND BADGES</summary><div id="bdg"></div></details></div><div class="win"><details id="rvd"><summary>WEEKLY REVIEW</summary><div id="rv"></div></details></div><div class="win"><details><summary>BACKUP AND RESTORE</summary><p class="mut">Your progress lives in this browser. Copy the backup code somewhere safe (notes app or WhatsApp to yourself). To restore, paste the code here and tap Restore.</p><textarea id="bk" placeholder="Backup code appears here. Paste a code here to restore."></textarea><button id="bks">Show and copy backup</button><button id="bkf">Download file</button><button id="bkr">Restore from code</button></details>
+</div>
+
+<div class="win">
+  <h2>THE RULES</h2>
+  <p class="mut" style="margin:6px 0 0">Tick a mission only when it is done. Finish every mission except the bonus block to unlock the day’s reward. Finish all of them for +25 bonus XP. End a day under 130 XP and you pay the price tomorrow. Earn 1000 XP in a week to win it. Every 300 XP is a level up. Day 1 of the plan is the day you first opened SYSTEM. Data is saved in this browser.</p>
+  <p class="mut" style="margin:12px 0 0">Today is Day <input type="number" id="dayset" min="1" max="15" inputmode="numeric" style="width:70px;background:#050a1f;border:1px solid var(--line);color:var(--ink);font:500 16px Rajdhani,sans-serif;padding:8px;min-height:44px"> of the 15-day plan.</p><button id="setday">Set today as this day</button><button id="restart">Restart plan from today</button>
+  <button id="reset">Reset all data</button>
+</div>
+</main>
+<div id="sys" role="status"></div>
+<script>
+var TARGET=1000,MINDAY=130,BONUS=25,TCAP=30,LV=300,KEY='system_v1';
+var TASKS=[
+{id:'s1',g:'Study',p:25},{id:'s2',g:'Study',p:20},{id:'s3',g:'Study',p:20},{id:'s4',g:'Study',p:15},{id:'str',g:'Study',p:15,opt:1},
+{id:'work',g:'Body',p:20},{id:'steps',g:'Body',p:10},{id:'food',g:'Body',p:10},{id:'sleep',g:'Body',p:10},
+{id:'nosmoke',g:'Discipline',p:20},{id:'social',g:'Social',p:10},{id:'ai',g:'Career',p:15}];
+var REQ=TASKS.filter(function(k){return!k.opt}).map(function(k){return k.id});
+var DAYS=[
+['Maths: Matrices','Maths U1: Matrix algebra (rank, echelon, inverse, Gauss and Gauss-Seidel)','Maths U1: Eigen values, eigen vectors, diagonalization + 20 problems','Programming U1: C basics (structure, data types, operators, scanf/printf)'],
+['Electronics: Diodes to transistors','Electronics U1: Diodes, rectifiers, Zener, LED and photodiode','Electronics U2: BJT, MOSFET as a switch, relay driver, optocoupler','Programming U2: Control flow, loops, functions, recursion'],
+['Maths: Partial derivatives','Maths U2: Partial derivatives, total derivative, Euler’s theorem, Jacobian','Maths U2: Taylor and Maclaurin, maxima and minima + 20 problems','Metal Protection U1: Metals, alloys, phase diagrams, heat treatment, NDT'],
+['Electronics: Sensors and digital','Electronics U3: Sensors, Wheatstone bridge, op-amp, 4-20 mA','Electronics U4: Logic gates, Boolean logic, ADC, microcontroller basics','Programming U3: Arrays, strings, pointers, structures, file handling'],
+['Maths: Integrals','Maths U3: Double and triple integrals, change of order and variable','Maths U3: Beta and Gamma, Dirichlet, area and volume + 20 problems','Metal Protection U2: Corrosion types, protection, coatings, galvanizing'],
+['Electronics + Maths vector spaces','Electronics U5: PLC, VFD, SCADA, HMI, IIoT','Maths U4: Vector spaces, subspaces, basis, dimension','Mechanical U1: Engineering mechanics (FBD, equilibrium, friction, D’Alembert)'],
+['Maths: Transformations and vectors','Maths U4: Linear transformations, range, null space, rank-nullity','Maths U5: Gradient, divergence, curl, directional derivative','Metal Protection U3: Lubricants, fuels, calorific value, coal analysis, biofuels'],
+['Maths vector calculus + Python','Maths U5: Stokes and Gauss divergence theorems + 20 problems','Programming U4: Python basics, control flow, functions','Mechanical U2: Stress, strain, SFD and BMD, testing of materials'],
+['Energy chemistry + Python data','Metal Protection U4: EMF, Nernst, fuel cells, batteries, hydrogen','Programming U5: Lists, dicts, files, NumPy, Matplotlib','Mechanical U3: Fluid properties, statics, continuity, Bernoulli'],
+['Mechanical + final units','Mechanical U4: Thermodynamic laws, Otto, Diesel and dual cycles','Metal Protection U5: Surface engineering, PVD and CVD, nanomaterials','Mechanical U5: Materials, casting, hot and cold working, welding'],
+['Revision 1: Maths, Electronics, Chem','Maths: all 5 units, formula sheet + 25 mixed problems','Electronics: all 5 units, redraw every circuit and truth table','Metal Protection U1 to U3: key terms, reactions, definitions'],
+['Revision 2: Papers and code','Maths: previous year questions, timed, weakest units first','Electronics: previous year questions, diagrams and short notes','Programming: write 15 C programs and 10 Python snippets by hand'],
+['Revision 3: Mechanical, Chem, weak spots','Mechanical: all 5 units, numericals (FBD, BMD, Bernoulli, cycles)','Metal Protection U4 and U5: cells, batteries, coatings, nanomaterials','Maths hardest topics again: eigen, Jacobian, Beta-Gamma, Stokes'],
+['Mock exam day','Timed full paper: Maths (3 h), then mark it honestly','Timed papers: Electronics and Programming, then mark them','Timed papers: Mechanical and Metal Protection, then list every mistake'],
+['Final repair and rest','Repair the mistake list from the mock day, weakest subject first','One-page formula and diagram sheets for all 5 subjects','Light review only. Pack your bag, sleep early, stay calm']];
+var SOC=['Ask a classmate a genuine question about a topic and listen to the full answer','Greet three people by name today','Give one honest compliment to someone, no strings attached','Start a conversation with someone new at the canteen or library','Ask a classmate, including a girl you rarely talk to, about their notes or a doubt','Call or video call a friend or family member for 10 minutes','Ask someone about their goals and ask one follow-up question','Join or sit with a new group for study or tea','Introduce yourself to a senior and ask for exam advice','Start one conversation with eye contact and a calm voice','Ask someone for a recommendation (book, course, show) and talk about it','Study a doubt with a classmate for 15 minutes','Thank someone who helped you and tell them why it mattered','Chat with a new person for 5 minutes after the mock paper','Celebrate with friends and ask how they feel about the paper'];
+var REW=['Your favourite meal tonight, ordered or cooked, zero guilt','One hour of gaming or two episodes of your favourite series','Chai and snacks with a friend','Buy one small thing you have wanted (set the budget yourself)','A full movie night, no guilt after the last block','Pizza, biryani or burger night','30 minutes of unlimited phone scrolling','An hour of cricket, football or any outdoor game with friends','Milkshake or dessert of your choice','A long hangout or call with someone you miss','Your favourite street food run','An episode binge of a show you love','Movie night with snacks','Plan the celebration trip for after your exams','The big one: a full day off, your favourite meal and a trip after the exams'];
+var WORK={1:'Upper body (pull): pull-ups 4 x near-failure, dumbbell rows 3 x 10, shoulder press 3 x 10, curls 3 x 12. Rest 90 s',2:'Lower body: goblet squats 4 x 12, Romanian deadlifts 3 x 10, split squats 3 x 8 per leg, calf raises 3 x 15. Rest 90 s',4:'Upper body (push): decline or weighted pushups 4 x near-failure, floor press 3 x 10, chin-ups 3 x near-failure, lateral raises 3 x 12. Rest 90 s',5:'Lower and core: goblet squats 3 x 15, split squats 3 x 10, planks 3 x 40 s, hanging leg raises 3 x 10. Rest 60 to 90 s'};
+WORK={1:'Legs: goblet squats 4 x 12, Romanian deadlifts 3 x 10, Bulgarian split squats 3 x 8 per leg, calf raises 3 x 15. Rest 90 s',2:'Upper + pull-ups: pull-ups 4 x near-failure, dumbbell rows 3 x 10, shoulder press 3 x 10, pushups 3 x near-failure. Rest 90 s',4:'Sprints: warm up 10 min, then 8 x 100 m hard with a 60 to 90 s walk back, cool down 5 min',5:'Upper + pull-ups: pull-ups or chin-ups 4 x near-failure, floor press 3 x 10, lateral raises 3 x 12, curls and triceps 3 x 12. Rest 90 s',6:'Legs: goblet squats 3 x 15, split squats 3 x 10, Romanian deadlifts 3 x 10, planks 3 x 40 s. Rest 60 to 90 s'};
+var QUOTES=['Rise. Nobody is coming to do it for you.','Be relentless today. Be unstoppable later.','Unbroken is a decision you make every morning.','Do it tired. Do it bored. Do it anyway.','Fifteen days. Either a result or an excuse. Choose now.','Every level was once a day you did not feel like starting.','Your future self is watching. Make him proud.','Comfort is a slow way to lose.','Earn it. Then earn the next one.','Fall seven times. Rise eight.'];
+var PUN=['100 squats and 60 pushups, in sets, before you touch your phone','Wake one hour earlier and add a 90-minute study block before breakfast','A 24-hour phone lock: only calls and study material allowed','Solve 40 extra problems from your weakest subject tomorrow','Rewrite the topic you skipped from memory on two pages, then teach it aloud for 20 minutes','A 5 km run or fast walk, plus no snacks or sweets for the day','No reward and no social media for the next 2 days, plus a one-page letter on why you missed today'];
+var REG=['Years from now you will not remember the show you watched. You will remember the exam you were not ready for.','Regret is a debt. The interest is always collected on exam day.','This was the day your future self begged you for. You gave it away.','Comfort today, panic tomorrow. You chose comfort.','Every skipped hour is a mark you will have to explain to yourself.','The person you wanted to become was postponed again today.','Nobody is coming to rescue your exam. Not tomorrow either.'];
+var UNITS=[['Maths','Matrix algebra, eigen values'],['Maths','Differential calculus (partial derivatives, Jacobian)'],['Maths','Multiple integrals, Beta and Gamma'],['Maths','Vector spaces, linear transformations'],['Maths','Vector calculus'],
+['Electronics','Diodes, rectifiers, power supplies'],['Electronics','Transistors and switching'],['Electronics','Sensors and signal conditioning'],['Electronics','Digital basics, microcontrollers'],['Electronics','PLC, VFD, SCADA, IIoT'],
+['Programming','C basics'],['Programming','C control flow and functions'],['Programming','C arrays, strings, pointers, files'],['Programming','Python basics'],['Programming','Python data structures, NumPy, Matplotlib'],
+['Mechanical','Engineering mechanics'],['Mechanical','Mechanics of solids'],['Mechanical','Fluid mechanics'],['Mechanical','Thermodynamics and IC engines'],['Mechanical','Materials and manufacturing'],
+['Metal Protection','Metals and alloys'],['Metal Protection','Corrosion and protection'],['Metal Protection','Lubricants and fuels'],['Metal Protection','Sustainable energy chemistry'],['Metal Protection','Surface engineering and nanomaterials']];
+var S={days:{},pun:{},units:{},start:null,plan:null,focus:{},smoke:{last:null,res:0,price:0},exams:[],mist:[]};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.days){S.days=o.days;S.pun=o.pun||{};S.units=o.units||{};S.start=o.start||null;S.plan=o.plan||null;S.focus=o.focus||{};S.smoke=o.smoke||{last:null,res:0,price:0};S.exams=o.exams||[];S.mist=o.mist||[]}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ds(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+function pd(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function upts(k){var n=0;Object.keys(S.units).forEach(function(u){if(S.units[u]===k)n++});return Math.min(TCAP,n*10)}
+function allDone(a){return TASKS.every(function(k){return a.indexOf(k.id)>-1})}
+function reqDone(a){return REQ.every(function(i){return a.indexOf(i)>-1})}
+function pts(k){var a=S.days[k]||[],t=0;TASKS.forEach(function(x){if(a.indexOf(x.id)>-1)t+=x.p});if(allDone(a))t+=BONUS;return t+upts(k)}
+var MAXDAY=TASKS.reduce(function(a,k){return a+k.p},0)+BONUS+TCAP;
+function keys(){var o={};Object.keys(S.days).forEach(function(k){o[k]=1});Object.keys(S.units).forEach(function(u){o[S.units[u]]=1});return Object.keys(o)}
+function xp(){return keys().reduce(function(a,k){return a+pts(k)},0)}
+function lvl(x){return Math.floor(x/LV)+1}
+function title(l){return l<5?'ROOKIE':l<10?'DRIVEN':l<15?'RELENTLESS':l<20?'UNBROKEN':l<30?'ELITE':'UNSTOPPABLE'}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+var now=new Date(),TODAY=ds(now),sysT;
+function say(m){var s=document.getElementById('sys');s.textContent=m;s.classList.add('on');clearTimeout(sysT);sysT=setTimeout(function(){s.classList.remove('on')},3800)}
+function monday(d){var x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function planDay(k){var n=Math.round((pd(k)-pd(S.plan))/864e5)+1;return Math.max(1,Math.min(15,n))}
+function taskText(id,dn){var D=DAYS[dn-1],w=now.getDay();
+  var m={s1:'Block 1, 08:30 to 11:30: '+D[1],s2:'Block 2, 14:00 to 16:30: '+D[2],s3:'Block 3, 19:30 to 20:45 and 21:15 to 22:00: '+D[3],
+  s4:'Recall block, 16:30 to 17:15: explain today’s topics aloud, re-solve what you got wrong, log mistakes',
+  str:'Bonus time: 06:30 to 07:00 recall of yesterday’s weak topics, plus the 11:45 to 13:00 practice block (this makes your 10 hours)',
+  work:WORK[w]?'Workout, 18:00 to 19:00: '+WORK[w]:(w===3?'Rest day: rest or an easy walk (18:00 to 19:00)':'Rest day: full rest, light stretching only'),
+  steps:'8,000 steps (walk during your breaks)',food:'Hit your protein target, no sugary drinks',sleep:'In bed by 23:00, sleep 7+ hours',
+  nosmoke:'Zero cigarettes today',social:'Social: '+SOC[dn-1],ai:'AI and content, 22:00 to 22:45: 30 minutes learning + 15 minutes creating a post, script or short video'};
+  return m[id]}
+function render(){
+  var X=xp(),L=lvl(X),dn=planDay(TODAY),D=DAYS[dn-1];drawChart();drawExtras(dn);
+  document.getElementById('lvl').textContent=L;document.getElementById('ttl').textContent=title(L);
+  document.getElementById('dayn').textContent=dn+'/15';document.getElementById('dayset').value=dn;
+  document.getElementById('xpfill').style.width=((X%LV)/LV*100)+'%';
+  document.getElementById('xptxt').textContent=(X%LV)+' / '+LV+' XP to Level '+(L+1)+' (total '+X+' XP)';
+  document.getElementById('quote').textContent=QUOTES[hash(TODAY)%QUOTES.length];
+  document.getElementById('date').textContent=now.toDateString();
+  document.getElementById('focus').textContent='Day '+dn+': '+D[0];var wkw=document.getElementById('wkw');wkw.textContent='';wkw.appendChild(el('div','mut','Workout week, 18:00 to 19:00:'));[['Mon','Legs',1],['Tue','Upper + pull-ups',2],['Wed','Rest or easy walk',3],['Thu','Sprints',4],['Fri','Upper + pull-ups',5],['Sat','Legs',6],['Sun','Rest',0]].forEach(function(r){wkw.appendChild(el('span','tw'+(r[2]===now.getDay()?' now':''),r[0]+': '+r[1]))});
+  var tt=document.getElementById('tt');tt.textContent='';
+  [['06:30','Wake, water, quick recall'],['07:00','Breakfast (mess)'],['08:30','Block 1 (3 h)'],['11:45','Practice block (1 h 15)'],['13:00','Lunch (mess)'],['14:00','Block 2 (2.5 h)'],['16:30','Recall block (45 min)'],['17:15','Snacks (mess)'],['18:00','Workout or walk'],['19:00','Shower and rest'],['19:30','Block 3, part 1 (1 h 15)'],['20:45','Dinner (mess), a real conversation'],['21:15','Block 3, part 2 (45 min)'],['22:00','AI and content (45 min)'],['23:00','Sleep (phone away 22:45)']].forEach(function(r){tt.appendChild(el('b','',r[0]));tt.appendChild(el('span','',r[1]))});
+  var a=S.days[TODAY]||[],unl=reqDone(a),rw=document.getElementById('rw');
+  rw.classList.toggle('on',unl);
+  document.getElementById('rw-h').textContent=unl?'REWARD UNLOCKED':'TODAY’S REWARD (LOCKED)';
+  document.getElementById('rw-t').textContent=REW[dn-1];
+  document.getElementById('rw-s').textContent=unl?'You earned it. Enjoy it fully.':'Finish every mission except the bonus block to unlock it.';
+  var tp=pts(TODAY);
+  document.getElementById('dp').textContent=tp+' XP';document.getElementById('dm').textContent='max '+MAXDAY;
+  document.getElementById('verdict').textContent=tp>=MINDAY?'Minimum cleared. Keep pushing.':'Below '+MINDAY+' XP. End the day here and you owe: '+PUN[hash(TODAY)%PUN.length]+'.';
+  var box=document.getElementById('tasks');box.textContent='';var cur='';
+  TASKS.forEach(function(k){
+    if(k.g!==cur){cur=k.g;box.appendChild(el('div','grp',cur))}
+    var lab=el('label','task'+(a.indexOf(k.id)>-1?' done':''));
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=a.indexOf(k.id)>-1;
+    cb.addEventListener('change',function(){toggle(k.id)});
+    lab.appendChild(cb);lab.appendChild(el('span','t',taskText(k.id,dn)));lab.appendChild(el('span','p','+'+k.p));box.appendChild(lab)});
+  var mon=monday(now),wk=0,dv=document.getElementById('days'),wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];dv.textContent='';
+  for(var i=0;i<7;i++){var d=addDays(mon,i),k=ds(d),p=pts(k);wk+=p;
+    var c=el('div','d'+(k===TODAY?' now':'')+(p>=MINDAY?' ok':(S.start&&k>=S.start&&k<TODAY?' bad':'')));
+    c.appendChild(el('span','',wd[d.getDay()]));c.appendChild(el('b','',String(p)));dv.appendChild(c)}
+  var hp=Math.max(0,TARGET-wk);
+  document.getElementById('hp').textContent=hp+' / '+TARGET;document.getElementById('wf').style.width=(hp/TARGET*100)+'%';
+  document.getElementById('wl').textContent=ds(mon)+' to '+ds(addDays(mon,6));
+  document.getElementById('wm').textContent=hp>0?wk+' XP earned. '+hp+' more to win the week.':'WEEK WON. UNBROKEN.';
+  document.getElementById('wr').textContent=hp>0?'Weekly reward: a full free evening out of your choice, once you win the week.':'Weekly reward unlocked: a full free evening out of your choice. Take it.';
+  var y=ds(addDays(now,-1)),pn=document.getElementById('pen');
+  if(S.start&&y>=S.start&&pts(y)<MINDAY){pn.classList.remove('hide');
+    document.getElementById('pen-txt').textContent='You scored '+pts(y)+' XP yesterday. You owe: '+PUN[hash(y)%PUN.length]+'.';
+    document.getElementById('pen-q').textContent=REG[hash(y+'q')%REG.length];
+    document.getElementById('pen-chk').checked=!!S.pun[y]}else pn.classList.add('hide');
+  var ub=document.getElementById('units');ub.textContent='';var cs='';
+  UNITS.forEach(function(u,i){
+    if(u[0]!==cs){cs=u[0];var n=0;UNITS.forEach(function(q,j){if(q[0]===cs&&S.units['u'+j])n++});ub.appendChild(el('div','grp',cs+' | '+n+'/5 mastered'))}
+    var lab=el('label','task'+(S.units['u'+i]?' done':''));
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!S.units['u'+i];
+    cb.addEventListener('change',function(){toggleUnit('u'+i)});
+    lab.appendChild(cb);lab.appendChild(el('span','t',u[1]));ub.appendChild(lab)});
+  var rm=document.getElementById('rm');rm.textContent='';
+  DAYS.forEach(function(r,i){var k=ds(addDays(pd(S.plan),i)),ok=S.days[k]&&pts(k)>=MINDAY;
+    var row=el('div','rm'+(i+1===dn?' now':ok?' ok':''));row.appendChild(el('b','','D'+(i+1)));
+    row.appendChild(el('span','',r[0]+' (Blocks: '+r[1].split(':')[0]+'; '+r[2].split(':')[0]+'; '+r[3].split(':')[0]+')'));rm.appendChild(row)});
+}
+var LBL={s1:'Block 1 study',s2:'Block 2 study',s3:'Block 3 study',s4:'Recall block',work:'Workout',steps:'8,000 steps',food:'Food and protein',sleep:'Sleep by 23:00',nosmoke:'No smoking',social:'Social challenge',ai:'AI and content'};
+var T={end:null,mode:'f',left:1500,iv:null},CR={end:null,iv:null};
+function mm(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+function fmin(){return S.focus[TODAY]||0}
+function dbs(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function dleft(d){return dbs(TODAY,d)}
+function drawTimer(){document.getElementById('tm').textContent=mm(T.left);document.getElementById('tmode').textContent=T.mode==='f'?'FOCUS':'BREAK';document.getElementById('tgo').textContent=T.end?'Pause':'Start';document.getElementById('fmin').textContent=fmin()+' minutes focused today (goal 600)'}
+function focusDone(){S.focus[TODAY]=fmin()+25;var a=S.days[TODAY]||[],m=fmin(),n=0;[['s1',180],['s2',330],['s3',450],['str',600]].forEach(function(r){if(m>=r[1]&&a.indexOf(r[0])<0){a.push(r[0]);n++}});if(n){if(!S.start)S.start=TODAY;S.days[TODAY]=a}save();render();say('Focus block done. +25 minutes logged'+(n?' and a mission was ticked for you.':'.'));try{if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}}
+function ttick(){if(!T.end)return;var l=(T.end-Date.now())/1000;if(l<=0){clearInterval(T.iv);T.end=null;var f=T.mode==='f';T.mode=f?'b':'f';T.left=f?300:1500;if(f)focusDone();else say('Break over. Start the next block.')}else T.left=l;drawTimer()}
+function tgo(){if(T.end){T.left=(T.end-Date.now())/1000;T.end=null;clearInterval(T.iv)}else{T.end=Date.now()+T.left*1000;T.iv=setInterval(ttick,500)}drawTimer()}
+function treset(){clearInterval(T.iv);T.end=null;T.mode='f';T.left=1500;drawTimer()}
+function crTick(){var l=(CR.end-Date.now())/1000;if(l<=0){clearInterval(CR.iv);CR.end=null;S.smoke.res=(S.smoke.res||0)+1;save();document.getElementById('crt').textContent='00:00';document.getElementById('crb').textContent='Craving beaten. Stay unbroken.';say('Craving beaten. That is '+S.smoke.res+' in total.');render();return}var p=(600-l)%10;document.getElementById('crt').textContent=mm(l);document.getElementById('crb').textContent=p<4?'Breathe IN slowly':'Breathe OUT slowly'}
+function crStart(){if(CR.end)return;CR.end=Date.now()+600000;CR.iv=setInterval(crTick,500);crTick();document.getElementById('crtips').classList.remove('hide')}
+function streak(){var n=0,d=new Date(now);if(pts(TODAY)<MINDAY)d=addDays(d,-1);while(pts(ds(d))>=MINDAY&&n<400){n++;d=addDays(d,-1)}return n}
+function maxStreak(){var ks=keys().sort();if(!ks.length)return 0;var d=pd(ks[0]),end=pd(TODAY),run=0,best=0;while(d<=end){if(pts(ds(d))>=MINDAY){run++;if(run>best)best=run}else run=0;d=addDays(d,1)}return best}
+function weeksMax(){var o={},m=0;keys().forEach(function(k){var w=ds(monday(pd(k)));o[w]=(o[w]||0)+pts(k)});for(var w in o)if(o[w]>m)m=o[w];return m}
+function row(text,onDel){var r=el('div','li');r.appendChild(el('span','',text));var x=el('button','','x');x.setAttribute('aria-label','Remove');x.addEventListener('click',onDel);r.appendChild(x);return r}
+function drawExtras(dn){
+var nx=S.exams.filter(function(e){return dleft(e.d)>=0}).sort(function(a,b){return a.d<b.d?-1:1})[0];
+document.getElementById('exb').textContent=nx?'NEXT EXAM: '+nx.n+' in '+dleft(nx.d)+' days':'Add your exam dates in Exam Countdown (near the bottom).';
+var sf=dbs(S.smoke.last||TODAY,TODAY),pr=+S.smoke.price||0,sp=document.getElementById('smp');
+document.getElementById('stk').textContent='Smoke-free: '+sf+' days | Streak: '+streak()+' days at '+MINDAY+'+ XP';
+document.getElementById('sfd').textContent=sf+' days smoke-free';
+document.getElementById('crs').textContent='Cravings beaten: '+(S.smoke.res||0)+(pr>0?' | Saved so far: ₹'+(sf*pr):'');
+if(sp!==document.activeElement)sp.value=pr||'';
+drawTimer();
+var b=document.getElementById('exl');b.textContent='';
+S.exams.slice().sort(function(a,c){return a.d<c.d?-1:1}).forEach(function(e){var d=dleft(e.d);b.appendChild(row(e.n+' | '+e.d+' | '+(d<0?'done':d===0?'TODAY':d+' days left'),function(){S.exams=S.exams.filter(function(q){return q.id!==e.id});save();render()}))});
+b=document.getElementById('mbl');b.textContent='';
+S.mist.slice(0,12).forEach(function(m){b.appendChild(row('['+m.s+'] '+m.t+' ('+m.d+')',function(){S.mist=S.mist.filter(function(q){return q.id!==m.id});save();render()}))});
+document.getElementById('mbn').textContent=dn>=11?'REVISION DAYS: fix these mistakes first, then move on to new questions.':'Log a mistake right after each block. On revision days, fix these first.';
+var ms=maxStreak(),wm=weeksMax(),fm=Object.keys(S.focus).reduce(function(a,k){return a+S.focus[k]},0),XP=xp(),un=Object.keys(S.units).length;
+var BG=[['First step',XP>0],['3 days unbroken',ms>=3],['7 days unbroken',ms>=7],['Week won',wm>=TARGET],['Level 5',lvl(XP)>=5],['10 units mastered',un>=10],['All 25 units',un>=25],['Smoke-free 7 days',sf>=7],['10 hours focused',fm>=600],['10 cravings beaten',(S.smoke.res||0)>=10]];
+b=document.getElementById('bdg');b.textContent='';b.appendChild(el('p','mut','Current streak: '+streak()+' days. Best streak: '+ms+' days.'));
+BG.forEach(function(q){b.appendChild(el('span','chip'+(q[1]?' on':''),(q[1]?'Unlocked: ':'Locked: ')+q[0]))});
+var cnt={},wk=0,best=0,ok=0,dys=0,fw=0,mon=monday(now),i;REQ.forEach(function(k){cnt[k]=0});
+for(i=0;i<7;i++){var k=ds(addDays(mon,i));if(k>TODAY)break;dys++;var p=pts(k);wk+=p;if(p>best)best=p;if(p>=MINDAY)ok++;fw+=S.focus[k]||0;(S.days[k]||[]).forEach(function(id){if(cnt[id]!==undefined)cnt[id]++})}
+var weak=REQ.slice().sort(function(a,c){return cnt[a]-cnt[c]})[0],mc={};
+S.mist.forEach(function(m){if(m.d>=ds(mon)&&m.d<=TODAY)mc[m.s]=(mc[m.s]||0)+1});
+var top=Object.keys(mc).sort(function(a,c){return mc[c]-mc[a]})[0];
+b=document.getElementById('rv');b.textContent='';
+['XP this week: '+wk+' of '+TARGET+'. Days at '+MINDAY+'+: '+ok+' of '+dys+'. Best day: '+best+' XP.','Focus time this week: '+fw+' minutes.','Weakest habit: '+LBL[weak]+' ('+cnt[weak]+' of '+dys+' days). Fix this first next week.',top?'Most mistakes logged in '+top+' ('+mc[top]+'). Give it extra time.':'No mistakes logged this week. Log them after each block.'].forEach(function(t){b.appendChild(el('p','',t))});
+}
+function bkShow(){var t=document.getElementById('bk');t.value=JSON.stringify(S);t.focus();t.select();try{if(navigator.clipboard)navigator.clipboard.writeText(t.value);document.execCommand('copy');say('Backup code copied. Paste it somewhere safe.')}catch(e){say('Select all the text and copy it.')}}
+function bkFile(){try{var bl=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='system-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){say('Use the copy option instead.')}}
+function bkRestore(){var bt=document.getElementById('bkr');if(!bt.dataset.sure){bt.dataset.sure='1';bt.textContent='Tap again to overwrite';return}delete bt.dataset.sure;bt.textContent='Restore from code';try{var o=JSON.parse(document.getElementById('bk').value.trim());if(!o||!o.days)throw 0;S=Object.assign({days:{},pun:{},units:{},start:null,plan:TODAY,focus:{},smoke:{last:TODAY,res:0,price:0},exams:[],mist:[]},o);save();render();say('Backup restored.')}catch(e){say('That code is not valid. Paste the full backup code.')}}
+function sv(t,a,x){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e}
+var GMODE='day';
+function drawChart(){
+var box=document.getElementById('chart');if(!box)return;box.textContent='';
+var mon=monday(now),vals=[],labs=[],ref,i,j;
+if(GMODE==='day'){var wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];ref=MINDAY;
+for(i=0;i<7;i++){var kk=ds(addDays(mon,i));labs.push(wd[i]);vals.push(kk<=TODAY?pts(kk):null)}}
+else{ref=TARGET;for(i=5;i>=0;i--){var m=addDays(mon,-7*i),t=0;for(j=0;j<7;j++)t+=pts(ds(addDays(m,j)));labs.push(i===0?'Now':'-'+i+'w');vals.push(t)}}
+var mx=ref;vals.forEach(function(v){if(v!==null&&v>mx)mx=v});mx=Math.ceil(mx*1.15/50)*50;
+var W=320,H=180,LP=36,RP=12,TP=14,BP=26,n=vals.length;
+function X(q){return LP+q*(W-LP-RP)/(n-1)}function Y(v){return H-BP-v/mx*(H-TP-BP)}
+var s=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Progress line graph'});
+[0,0.5,1].forEach(function(f){var v=mx*f;s.appendChild(sv('line',{x1:LP,x2:W-RP,y1:Y(v),y2:Y(v),style:'stroke:var(--line);stroke-width:1'}));s.appendChild(sv('text',{x:LP-4,y:Y(v)+4,'text-anchor':'end',style:'fill:var(--mut);font-size:10px'},String(Math.round(v))))});
+s.appendChild(sv('line',{x1:LP,x2:W-RP,y1:Y(ref),y2:Y(ref),style:'stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4'}));
+s.appendChild(sv('text',{x:W-RP,y:Y(ref)-4,'text-anchor':'end',style:'fill:var(--gold);font-size:10px'},(GMODE==='day'?'minimum ':'target ')+ref));
+labs.forEach(function(l,q){s.appendChild(sv('text',{x:X(q),y:H-8,'text-anchor':'middle',style:'fill:var(--mut);font-size:10px'},l))});
+var pp=[];vals.forEach(function(v,q){if(v!==null)pp.push(X(q).toFixed(1)+','+Y(v).toFixed(1))});
+if(pp.length>1)s.appendChild(sv('polyline',{points:pp.join(' '),style:'fill:none;stroke:var(--blue);stroke-width:2.5'}));
+vals.forEach(function(v,q){if(v===null)return;var hit=v>=ref;s.appendChild(sv('circle',{cx:X(q),cy:Y(v),r:4,style:'fill:'+(hit?'var(--grn)':'var(--red)')+';stroke:var(--bg);stroke-width:1.5'}));s.appendChild(sv('text',{x:X(q),y:Y(v)-8,'text-anchor':'middle',style:'fill:var(--ink);font-size:10px'},String(v)))});
+box.appendChild(s);
+var gm=document.getElementById('gm'),dn=vals.filter(function(v){return v!==null});
+if(GMODE==='day'){var ok=dn.filter(function(v){return v>=MINDAY}).length;gm.textContent=dn.length?ok+' of '+dn.length+' days at or above '+MINDAY+' XP. Best day: '+Math.max.apply(null,dn)+' XP. Green dot = minimum cleared.':'No data yet. Tick your first mission.'}
+else{var a=vals[n-1],b=vals[n-2];gm.textContent='This week: '+a+' XP. Last week: '+b+' XP'+(a>b?' (up '+(a-b)+').':a<b?' (down '+(b-a)+').':'.')}
+}
+function after(bx,bu,ba){
+  save();var X=xp(),la=lvl(X),lb=lvl(bx),a=S.days[TODAY]||[];render();
+  if(la>lb)say('LEVEL UP. You are now Level '+la+(title(la)!==title(lb)?'. NEW TITLE: '+title(la):'')+'.');
+  else if(!bu&&reqDone(a))say('REWARD UNLOCKED. Go and enjoy it.');
+}
+function toggle(id){
+  if(!S.start)S.start=TODAY;
+  var bx=xp(),a=S.days[TODAY]||[],bu=reqDone(a),i=a.indexOf(id);
+  if(i>-1)a.splice(i,1);else a.push(id);
+  S.days[TODAY]=a;after(bx,bu);
+}
+function toggleUnit(id){
+  if(!S.start)S.start=TODAY;
+  var bx=xp(),bu=reqDone(S.days[TODAY]||[]);
+  if(S.units[id])delete S.units[id];else S.units[id]=TODAY;
+  after(bx,bu);
+}
+document.getElementById('pen-chk').addEventListener('change',function(e){S.pun[ds(addDays(now,-1))]=e.target.checked;save()});
+document.getElementById('setday').addEventListener('click',function(){var n=parseInt(document.getElementById('dayset').value,10);if(!(n>=1&&n<=15)){say('Enter a day from 1 to 15.');return}S.plan=ds(addDays(now,-(n-1)));save();render();say('Done. Today is Day '+n+' of the plan.')});
+document.getElementById('restart').addEventListener('click',function(){S.plan=TODAY;save();render();say('Plan restarted. Today is Day 1.')});
+document.getElementById('reset').addEventListener('click',function(){
+  var b=document.getElementById('reset');
+  if(b.dataset.sure){S={days:{},pun:{},units:{},start:null,plan:TODAY,focus:{},smoke:{last:TODAY,res:0,price:0},exams:[],mist:[]};save();delete b.dataset.sure;b.textContent='Reset all data';render()}
+  else{b.dataset.sure='1';b.textContent='Tap again to confirm reset'}
+});
+document.getElementById('gday').addEventListener('click',function(){GMODE='day';this.classList.add('on');document.getElementById('gweek').classList.remove('on');drawChart()});
+document.getElementById('gweek').addEventListener('click',function(){GMODE='week';this.classList.add('on');document.getElementById('gday').classList.remove('on');drawChart()});
+document.getElementById('tgo').addEventListener('click',tgo);
+document.getElementById('treset').addEventListener('click',treset);
+document.getElementById('crgo').addEventListener('click',crStart);
+document.getElementById('smk').addEventListener('click',function(){S.smoke.last=TODAY;var a=S.days[TODAY]||[],i=a.indexOf('nosmoke');if(i>-1)a.splice(i,1);S.days[TODAY]=a;save();render();say('Streak reset to 0. A slip is data, not the end. Restart now.')});
+document.getElementById('smp').addEventListener('input',function(e){S.smoke.price=parseFloat(e.target.value)||0;save();render()});
+document.getElementById('exa').addEventListener('click',function(){var d=document.getElementById('exd').value;if(!d){say('Pick the exam date first.');return}S.exams.push({id:'e'+Date.now(),n:document.getElementById('exs').value,d:d});save();render();say('Exam added.')});
+document.getElementById('mba').addEventListener('click',function(){var t=document.getElementById('mbt');var v=t.value.trim();if(!v){say('Write what went wrong first.');return}S.mist.unshift({id:'m'+Date.now(),s:document.getElementById('mbs').value,t:v,d:TODAY});t.value='';save();render();say('Mistake logged. Fix it on a revision day.')});
+document.getElementById('bks').addEventListener('click',bkShow);
+document.getElementById('bkf').addEventListener('click',bkFile);
+document.getElementById('bkr').addEventListener('click',bkRestore);
+load();if(!S.plan){S.plan=TODAY;save()}if(!S.smoke.last){S.smoke.last=TODAY;save()}render();document.getElementById('rvd').open=(now.getDay()===0);
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
